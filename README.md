@@ -49,6 +49,7 @@ Tests live in the `tests/` directory:
 | `npm run dev` | Start Electron + Vite dev server |
 | `npm run build` | Production build |
 | `npm run preview` | Preview production build |
+| `npm run dist` | Build the Windows NSIS installer into `dist/` |
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Vitest in watch mode |
 | `npm run test:coverage` | Vitest with V8 coverage |
@@ -61,6 +62,7 @@ Tests live in the `tests/` directory:
 - **Return** — Accept key returns and restore inventory counts
 - **Transaction Log** — Full audit trail of all checkout/return activity
 - **Persistent Storage** — Inventory and transactions saved locally via Electron userData
+- **In-app updates** — Installed Windows builds check GitHub Releases and can install a newer version
 
 ## Project Structure
 
@@ -100,8 +102,36 @@ profile/
 | **Save Backup** | Ctrl+S | Saves a timestamped snapshot to `backups/` |
 | **Restore Backup…** | Ctrl+O | Pick a backup file to restore live data |
 | **Open Profile Folder** | — | Opens the profile folder in File Explorer |
+| **Help → Check for Updates…** | — | Looks for a newer GitHub Release and offers to install it |
 
 Changes (checkouts, returns, add/remove keys) are saved automatically to `current/`. Use **Save Backup** when you want a restore point before major edits.
+
+## Install and Releases
+
+KEYSYS ships as a Windows NSIS installer (`KEYSYS-Setup-<version>.exe`) on [GitHub Releases](https://github.com/SOSgit-app/KEYSYS/releases). Download the latest installer and run it. The current builds are unsigned, so Windows SmartScreen may warn on first launch.
+
+### Cut a release
+
+1. Merge the work you want to ship, then set `version` in `package.json` (for example `1.0.1`).
+2. Commit that bump.
+3. Tag the commit with the same version, prefixed with `v`:
+   ```bash
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+4. GitHub Actions (`.github/workflows/release.yml`) tests, typechecks, builds the NSIS installer, and publishes a GitHub Release for that tag. The release includes the installer, `latest.yml`, and the blockmap that in-app updates need.
+
+The tag must match `package.json` (`v1.0.1` with version `1.0.1`). Do not create the GitHub Release by hand unless you also upload those electron-builder artifacts.
+
+### How updates work
+
+Installed copies use `electron-updater` against GitHub Releases for `SOSgit-app/KEYSYS`.
+
+- On launch, a packaged app checks for a newer release.
+- **Help → Check for Updates…** runs the same check on demand.
+- If a newer version exists, KEYSYS tells you and offers **Install Update**. The app downloads the installer and restarts to apply it.
+
+Updates only run in the installed Windows app, not in `npm run dev`. The GitHub repository must be public so installed copies can read Releases without a token. Private-repo updates would require putting a GitHub token on every machine, which this app does not do.
 
 ## Data Location (legacy)
 

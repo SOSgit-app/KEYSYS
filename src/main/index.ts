@@ -55,6 +55,13 @@ import {
   selectTransactionsForDeletion
 } from '../shared/transactionUtils'
 import { createApplicationMenu } from './menu'
+import {
+  checkForUpdates,
+  checkForUpdatesOnStartup,
+  getUpdateStatus,
+  installAvailableUpdate,
+  setupAutoUpdater
+} from './updater'
 
 const isDev = !app.isPackaged
 
@@ -344,6 +351,17 @@ function registerIpcHandlers(): void {
     await shell.openPath(getProfileDir())
   })
 
+  ipcMain.handle('app:getVersion', () => ({
+    version: app.getVersion(),
+    packaged: app.isPackaged
+  }))
+
+  ipcMain.handle('update:getStatus', () => getUpdateStatus())
+
+  ipcMain.handle('update:check', () => checkForUpdates({ silent: false }))
+
+  ipcMain.handle('update:install', () => installAvailableUpdate())
+
   ipcMain.handle('receipt:save', async (_event, request: HandReceiptRequest) => {
     const { pdfBytes, filename } = await buildReceiptPdfForIssuance(request.issuanceId)
     const parentWindow = getParentWindow()
@@ -415,8 +433,10 @@ app.whenReady().then(() => {
   }
 
   registerIpcHandlers()
+  setupAutoUpdater()
   createApplicationMenu()
   createWindow()
+  void checkForUpdatesOnStartup()
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

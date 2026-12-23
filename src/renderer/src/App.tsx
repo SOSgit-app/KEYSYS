@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { InventoryData, IssuedKeyForm, KeyRecord, Transaction, TransactionDeleteFilter } from '@shared/types'
+import type {
+  InventoryData,
+  IssuedKeyForm,
+  KeyRecord,
+  Transaction,
+  TransactionDeleteFilter,
+  UpdateStatus
+} from '@shared/types'
 import { computeStats, filterKeys } from '@shared/keyUtils'
 import { selectTransactionsForDeletion } from '@shared/transactionUtils'
 import { Header } from './components/Header'
@@ -14,6 +21,7 @@ import { RemoveKeysModal } from './components/RemoveKeysModal'
 import { IssuedFormsPanel } from './components/IssuedFormsPanel'
 import { EditKeyModal } from './components/EditKeyModal'
 import { ReceiptPromptModal } from './components/ReceiptPromptModal'
+import { UpdateBanner } from './components/UpdateBanner'
 
 import { DeleteTransactionsModal } from './components/DeleteTransactionsModal'
 
@@ -40,6 +48,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus | null>(null)
 
   const refreshData = useCallback(async () => {
     try {
@@ -90,10 +99,19 @@ export default function App() {
       setError(err.message)
     })
 
+    const unsubUpdate = window.keysys.onUpdateStatus((status) => {
+      setUpdateStatus(status)
+    })
+
+    void window.keysys.getUpdateStatus().then((status) => {
+      if (status.state !== 'idle') setUpdateStatus(status)
+    })
+
     return () => {
       unsubSaved()
       unsubRestored()
       unsubError()
+      unsubUpdate()
     }
   }, [refreshData])
 
@@ -236,6 +254,15 @@ export default function App() {
       <main className="main-content">
         {error && <div className="alert alert-error">{error}</div>}
         {statusMessage && <div className="alert alert-success">{statusMessage}</div>}
+        <UpdateBanner
+          status={updateStatus}
+          onInstall={() => {
+            void window.keysys.installUpdate().catch((err: unknown) => {
+              setError(err instanceof Error ? err.message : 'Failed to install the update.')
+            })
+          }}
+          onDismiss={() => setUpdateStatus(null)}
+        />
 
         <StatsBar stats={stats} />
 
