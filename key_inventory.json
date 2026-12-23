@@ -1,0 +1,2140 @@
+{
+  "reportInfo": {
+    "title": "Current Key Inventory",
+    "reportDate": "Wednesday, May 6, 2026 9 of 9",
+    "differentKeyCores": 266,
+    "totalKeys": 617,
+    "availableKeys": 245,
+    "issuedKeys": 372
+  },
+  "keys": [
+    {
+      "keyNumber": "12564",
+      "roomNumber": "1101B",
+      "description": "Interior cubilcle door key",
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126",
+      "roomNumber": "Master",
+      "description": "Master",
+      "availableQty": 8,
+      "totalQty": 6,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A",
+      "roomNumber": "Submaster",
+      "description": "A Downstairs classrooms",
+      "availableQty": 5,
+      "totalQty": 1,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126A1",
+      "roomNumber": "102",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A1",
+      "roomNumber": "171",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A10",
+      "roomNumber": "122",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A11",
+      "roomNumber": "124",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A12",
+      "roomNumber": "126",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A13",
+      "roomNumber": "127",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A14",
+      "roomNumber": "128",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A15",
+      "roomNumber": "129",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A16",
+      "roomNumber": "164",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A16",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A16",
+      "roomNumber": "130",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A17",
+      "roomNumber": "131",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A18",
+      "roomNumber": "133",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A19",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A2",
+      "roomNumber": "104",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A20",
+      "roomNumber": "148",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A21",
+      "roomNumber": "150",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A22",
+      "roomNumber": "152",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A23",
+      "roomNumber": "154",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A24",
+      "roomNumber": "156",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A25",
+      "roomNumber": "157",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A26",
+      "roomNumber": "158",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A27",
+      "roomNumber": "161",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A28",
+      "roomNumber": "163",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A29",
+      "roomNumber": "165",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A3",
+      "roomNumber": "106",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A30",
+      "roomNumber": "167",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A31",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A32",
+      "roomNumber": "173",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A33",
+      "roomNumber": "151",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A34",
+      "roomNumber": "159",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A35",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A36",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A37",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A38",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A38",
+      "roomNumber": "134",
+      "description": "Carter Room Kitchen",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A39",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A4",
+      "roomNumber": "Closet",
+      "description": "by 1101",
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A40",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A41",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A42",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 0,
+      "totalQty": 0,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126A43",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A44",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A45",
+      "roomNumber": "1146",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A5",
+      "roomNumber": "114",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A6",
+      "roomNumber": "116",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A64",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126A7",
+      "roomNumber": "118",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A8",
+      "roomNumber": "119",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126A9",
+      "roomNumber": "120",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B",
+      "roomNumber": "Submaster",
+      "description": "B Upstairs Classrooms",
+      "availableQty": 6,
+      "totalQty": 2,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126B1",
+      "roomNumber": "204",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B10",
+      "roomNumber": "222",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B11",
+      "roomNumber": "224",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B12",
+      "roomNumber": "226",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B13",
+      "roomNumber": "228",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B14",
+      "roomNumber": "230",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B15",
+      "roomNumber": "231",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B16",
+      "roomNumber": "232",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B17",
+      "roomNumber": "233",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B18",
+      "roomNumber": "246",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B19",
+      "roomNumber": "247",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B2",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 0,
+      "totalQty": 0,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126B20",
+      "roomNumber": "267",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B21",
+      "roomNumber": "250",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B22",
+      "roomNumber": "259",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B23",
+      "roomNumber": "261",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B24",
+      "roomNumber": "2203",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126B25",
+      "roomNumber": "269",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B26",
+      "roomNumber": "265",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B27",
+      "roomNumber": "263",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B28",
+      "roomNumber": "235",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B29",
+      "roomNumber": "236",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B3",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B30",
+      "roomNumber": "237",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B31",
+      "roomNumber": "238",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B32",
+      "roomNumber": "240",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B33",
+      "roomNumber": "241",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B34",
+      "roomNumber": "242",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B35",
+      "roomNumber": "243",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B36",
+      "roomNumber": "244",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B37",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 0,
+      "totalQty": 0,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126B38",
+      "roomNumber": "270",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B39",
+      "roomNumber": "273",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B4",
+      "roomNumber": "246",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B40",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B41",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B42",
+      "roomNumber": "246",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B43",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B44",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B45",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B46",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B47",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B48",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B49",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B5",
+      "roomNumber": "214",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B50",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B51",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B6",
+      "roomNumber": "216",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B64",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126B7",
+      "roomNumber": "218",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B8",
+      "roomNumber": "219",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126B9",
+      "roomNumber": "220",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C",
+      "roomNumber": "Submaster",
+      "description": "C Flight Commander Offices",
+      "availableQty": 11,
+      "totalQty": 9,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C1",
+      "roomNumber": "101",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C10",
+      "roomNumber": "166",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126C11",
+      "roomNumber": "101",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C12",
+      "roomNumber": "169",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C13",
+      "roomNumber": "170",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C14",
+      "roomNumber": "172",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 3,
+      "issuedQty": -1
+    },
+    {
+      "keyNumber": "126C15",
+      "roomNumber": "174",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C16",
+      "roomNumber": "176",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 1,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C17",
+      "roomNumber": "201",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 3,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126C18",
+      "roomNumber": "203",
+      "description": null,
+      "availableQty": 6,
+      "totalQty": 3,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126C19",
+      "roomNumber": "205",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C2",
+      "roomNumber": "103",
+      "description": null,
+      "availableQty": 5,
+      "totalQty": 6,
+      "issuedQty": -1
+    },
+    {
+      "keyNumber": "126C20",
+      "roomNumber": "207",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 1,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C21",
+      "roomNumber": "209",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C22",
+      "roomNumber": "211",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C23",
+      "roomNumber": "213",
+      "description": null,
+      "availableQty": 5,
+      "totalQty": 3,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C24",
+      "roomNumber": "101",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C25",
+      "roomNumber": "245",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C26",
+      "roomNumber": "256",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 0,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126C27",
+      "roomNumber": "258",
+      "description": null,
+      "availableQty": 7,
+      "totalQty": 1,
+      "issuedQty": 6
+    },
+    {
+      "keyNumber": "126C28",
+      "roomNumber": "260",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126C29",
+      "roomNumber": "262",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C3",
+      "roomNumber": "105",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C30",
+      "roomNumber": "264",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C31",
+      "roomNumber": "266",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C32",
+      "roomNumber": "268",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 3,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C33",
+      "roomNumber": "271",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 1,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C34",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 6,
+      "totalQty": 0,
+      "issuedQty": 6
+    },
+    {
+      "keyNumber": "126C35",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C36",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C37",
+      "roomNumber": "266A",
+      "description": "Dragon/Centurion snack bar",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C38",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C39",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C4",
+      "roomNumber": "107",
+      "description": null,
+      "availableQty": 5,
+      "totalQty": 1,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126C40",
+      "roomNumber": "229",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C41",
+      "roomNumber": "202",
+      "description": "& 208",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126C5",
+      "roomNumber": "109",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C6",
+      "roomNumber": "111",
+      "description": null,
+      "availableQty": 7,
+      "totalQty": 6,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126C7",
+      "roomNumber": "113",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126C8",
+      "roomNumber": "142",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126C9",
+      "roomNumber": "108",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126D",
+      "roomNumber": "Submaster",
+      "description": "D Mission Support",
+      "availableQty": 5,
+      "totalQty": 0,
+      "issuedQty": 5
+    },
+    {
+      "keyNumber": "126D1",
+      "roomNumber": "117",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 1,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D10",
+      "roomNumber": "221",
+      "description": "Storage Closet",
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126D11",
+      "roomNumber": "227",
+      "description": "Janitor Closet",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D12",
+      "roomNumber": "241A",
+      "description": "Office inside room 241",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D13",
+      "roomNumber": "251",
+      "description": "Janitor Closet",
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126D14",
+      "roomNumber": "257",
+      "description": "Storage Closet",
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126D15",
+      "roomNumber": "146",
+      "description": "Crud Room",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D15",
+      "roomNumber": "170",
+      "description": "Tigers Snack Bar",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D16",
+      "roomNumber": "210",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D17",
+      "roomNumber": "104-Ext",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126D18",
+      "roomNumber": "1145",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126D19",
+      "roomNumber": "1144",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126D2",
+      "roomNumber": "125",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D20",
+      "roomNumber": "1140",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D21",
+      "roomNumber": "1136",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D22",
+      "roomNumber": "1136-Int",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D23",
+      "roomNumber": "1137",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D24",
+      "roomNumber": "1135",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126D25",
+      "roomNumber": "1134",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D26",
+      "roomNumber": "1136-Hallway",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D27",
+      "roomNumber": "1133",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D28",
+      "roomNumber": "1131",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D29",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D3",
+      "roomNumber": "178",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D3",
+      "roomNumber": "144",
+      "description": "Carter Room",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D3",
+      "roomNumber": "132",
+      "description": "Carter Room",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D30",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D31",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D32",
+      "roomNumber": "1148",
+      "description": "Husband Deadbolts and Booth",
+      "availableQty": 4,
+      "totalQty": 0,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126D4",
+      "roomNumber": "135",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D5",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 0,
+      "totalQty": 0,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126D6",
+      "roomNumber": "138",
+      "description": "Barber Shop",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D7",
+      "roomNumber": "141A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D8",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126D9",
+      "roomNumber": "217",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126E",
+      "roomNumber": "Submaster",
+      "description": "E DE",
+      "availableQty": 7,
+      "totalQty": 3,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126E1",
+      "roomNumber": "187",
+      "description": "POL Booth/Auditorium",
+      "availableQty": 6,
+      "totalQty": 3,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126E10",
+      "roomNumber": "2247",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 2,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126E2",
+      "roomNumber": "2256",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126E3",
+      "roomNumber": "2254",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126E4",
+      "roomNumber": "2258",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126E5",
+      "roomNumber": "2249",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 1,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126E6",
+      "roomNumber": "2248",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 1,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126E7",
+      "roomNumber": "2250",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 0,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126E9",
+      "roomNumber": "2257",
+      "description": "2 doors/cores",
+      "availableQty": 7,
+      "totalQty": 2,
+      "issuedQty": 5
+    },
+    {
+      "keyNumber": "126E9",
+      "roomNumber": "2253",
+      "description": null,
+      "availableQty": 7,
+      "totalQty": 2,
+      "issuedQty": 5
+    },
+    {
+      "keyNumber": "126F",
+      "roomNumber": "Submaster",
+      "description": "F CSDS",
+      "availableQty": 6,
+      "totalQty": 5,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126F1",
+      "roomNumber": "1112",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F10",
+      "roomNumber": "1118",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126F11",
+      "roomNumber": "1118a",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126F12",
+      "roomNumber": "1120",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126F13",
+      "roomNumber": "1120a",
+      "description": null,
+      "availableQty": 7,
+      "totalQty": 0,
+      "issuedQty": 7
+    },
+    {
+      "keyNumber": "126F14",
+      "roomNumber": "1122",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F15",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F16",
+      "roomNumber": "1119",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F17",
+      "roomNumber": "1101",
+      "description": "(south)",
+      "availableQty": 7,
+      "totalQty": 2,
+      "issuedQty": 5
+    },
+    {
+      "keyNumber": "126F18",
+      "roomNumber": "1101",
+      "description": "(north)",
+      "availableQty": 7,
+      "totalQty": 3,
+      "issuedQty": 4
+    },
+    {
+      "keyNumber": "126F19",
+      "roomNumber": "1102",
+      "description": null,
+      "availableQty": 3,
+      "totalQty": 0,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126F2",
+      "roomNumber": "1111",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F2",
+      "roomNumber": "1105",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F3",
+      "roomNumber": "1109",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F4",
+      "roomNumber": "1107",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F5",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F6",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F7",
+      "roomNumber": "1104",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F8",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126F9",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G",
+      "roomNumber": "Submaster",
+      "description": "G SAASS Cmd Section",
+      "availableQty": 5,
+      "totalQty": 5,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G1",
+      "roomNumber": "2209",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G10",
+      "roomNumber": "2222",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G11",
+      "roomNumber": "2220A",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G12",
+      "roomNumber": "2220",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G13",
+      "roomNumber": "2202",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G14",
+      "roomNumber": "2202A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G15",
+      "roomNumber": "2218",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G16",
+      "roomNumber": "2218A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G17",
+      "roomNumber": "2219",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G18",
+      "roomNumber": "2219A",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G19",
+      "roomNumber": "2223",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126G2",
+      "roomNumber": "2211",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G2",
+      "roomNumber": "2205",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G20",
+      "roomNumber": "2223A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G21",
+      "roomNumber": "1123",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G22",
+      "roomNumber": "1125",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G23",
+      "roomNumber": "1127",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G24",
+      "roomNumber": "1124",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G25",
+      "roomNumber": "1126",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G26",
+      "roomNumber": "1128",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G27",
+      "roomNumber": "2225",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G28",
+      "roomNumber": "2227",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G29",
+      "roomNumber": "2224",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G3",
+      "roomNumber": "2207",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G30",
+      "roomNumber": "2226",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G31",
+      "roomNumber": "2228",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126G4",
+      "roomNumber": "2212",
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 1,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126G5",
+      "roomNumber": "1121",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G5",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G5",
+      "roomNumber": "1111A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G6",
+      "roomNumber": "2201",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G8",
+      "roomNumber": "2221A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126G9",
+      "roomNumber": "2222A",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126H",
+      "roomNumber": "Submaster",
+      "description": "H SOS Command Section",
+      "availableQty": 5,
+      "totalQty": 5,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "126H1",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126H2",
+      "roomNumber": "2232",
+      "description": null,
+      "availableQty": 7,
+      "totalQty": 4,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126H3",
+      "roomNumber": "2238",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126H4",
+      "roomNumber": "2237",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126H5",
+      "roomNumber": "2234",
+      "description": null,
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "126H6",
+      "roomNumber": "2240",
+      "description": null,
+      "availableQty": 6,
+      "totalQty": 3,
+      "issuedQty": 3
+    },
+    {
+      "keyNumber": "126H7",
+      "roomNumber": "2230",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "126H8",
+      "roomNumber": "2246",
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 1,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "13132",
+      "roomNumber": "1101D",
+      "description": "Interior cubilcle door key",
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "13341",
+      "roomNumber": "1101A",
+      "description": "Interior cubilcle door key",
+      "availableQty": 2,
+      "totalQty": 1,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "14632",
+      "roomNumber": "1101C",
+      "description": "Interior cubilcle door key",
+      "availableQty": 2,
+      "totalQty": 2,
+      "issuedQty": 0
+    },
+    {
+      "keyNumber": "39A4",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 1,
+      "totalQty": 0,
+      "issuedQty": 1
+    },
+    {
+      "keyNumber": "4L",
+      "roomNumber": "Exterior",
+      "description": "Ritchey Center",
+      "availableQty": 2,
+      "totalQty": 0,
+      "issuedQty": 2
+    },
+    {
+      "keyNumber": "5RR1",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 6,
+      "totalQty": 0,
+      "issuedQty": 6
+    },
+    {
+      "keyNumber": "5RR3",
+      "roomNumber": null,
+      "description": null,
+      "availableQty": 4,
+      "totalQty": 0,
+      "issuedQty": 4
+    }
+  ]
+}

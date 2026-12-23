@@ -1,0 +1,393 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { InventoryData, IssuedKeyForm, KeyRecord, Transaction, TransactionDeleteFilter } from '@shared/types'
+import { computeStats, filterKeys } from '@shared/keyUtils'
+import { selectTransactionsForDeletion } from '@shared/transactionUtils'
+import { Header } from './components/Header'
+import { StatsBar } from './components/StatsBar'
+import { KeyTable } from './components/KeyTable'
+import { TransactionPanel } from './components/TransactionPanel'
+import { HistoryPanel } from './components/HistoryPanel'
+import { CheckoutModal } from './components/CheckoutModal'
+import { ReturnModal } from './components/ReturnModal'
+import { AddKeyModal } from './components/AddKeyModal'
+import { RemoveKeysModal } from './components/RemoveKeysModal'
+import { IssuedFormsPanel } from './components/IssuedFormsPanel'
+
+import { DeleteTransactionsModal } from './components/DeleteTransactionsModal'
+
+type Tab = 'inventory' | 'history'
+type ModalMode = 'checkout' | 'return' | 'add' | 'remove' | 'deleteTransactions'
+
+export default function App() {
+  const [inventory, setInventory] = useState<InventoryData | null>(null)
+  const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [issuedForms, setIssuedForms] = useState<IssuedKeyForm[]>([])
+  const [searchQuery, setSearchQuery] = useState('')
+  const [activeTab, setActiveTab] = useState<Tab>('inventory')
+  const [viewedKeyId, setViewedKeyId] = useState<string | null>(null)
+  const [selectedKey, setSelectedKey] = useState<KeyRecord | null>(null)
+  const [selectedKeyIds, setSelectedKeyIds] = useState<Set<string>>(() => new Set())
+  const [selectedTransactionIds, setSelectedTransactionIds] = useState<Set<string>>(() => new Set())
+  const [transactionDeleteFilter, setTransactionDeleteFilter] =
+    useState<TransactionDeleteFilter>('selected')
+  const [keysToRemove, setKeysToRemove] = useState<KeyRecord[]>([])
+  const [modalMode, setModalMode] = useState<ModalMode | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [statusMessage, setStatusMessage] = useState<string | null>(null)
+
+  const refreshData = useCallback(async () => {
+    try {
+      setError(null)
+      const [inventoryData, transactionData, issuanceData] = await Promise.all([
+        window.keysys.getInventory(),
+        window.keysys.getTransactions(),
+        window.keysys.getIssuedForms()
+      ])
+      setInventory(inventoryData)
+      setTransactions(transactionData)
+      setIssuedForms(issuanceData)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load data.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void refreshData()
+  }, [refreshData])
+
+  useEffect(() => {
+    const showStatus = (message: string) => {
+      setStatusMessage(message)
+      setTimeout(() => setStatusMessage(null), 5000)
+    }
+
+    const unsubSaved = window.keysys.onBackupSaved((result) => {
+      const fileName = result.filePath.split(/[/\\]/).pop() ?? 'backup'
+      showStatus(
+        `Backup saved: ${fileName} (${result.keyCount} keys, ${result.transactionCount} transactions).`
+      )
+    })
+
+    const unsubRestored = window.keysys.onBackupRestored((result) => {
+      void refreshData().then(() => {
+        setSelectedKeyIds(new Set())
+        const fileName = result.filePath?.split(/[/\\]/).pop() ?? 'backup'
+        showStatus(
+          `Restored from ${fileName} (${result.keyCount ?? 0} keys, ${result.transactionCount ?? 0} transactions).`
+        )
+      })
+    })
+
+    const unsubError = window.keysys.onBackupError((err) => {
+      setError(err.message)
+    })
+
+    return () => {
+      unsubSaved()
+      unsubRestored()
+      unsubError()
+    }
+  }, [refreshData])
+
+  const filteredKeys = useMemo(() => {
+    if (!inventory) return []
+    return filterKeys(inventory.keys, searchQuery)
+  }, [inventory, searchQuery])
+
+  const selectedKeys = useMemo(() => {
+    if (!inventory) return []
+    return inventory.keys.filter((key) => selectedKeyIds.has(key.id))
+  }, [inventory, selectedKeyIds])
+
+  const viewedKey = useMemo(() => {
+    if (!inventory || !viewedKeyId) return null
+    return inventory.keys.find((key) => key.id === viewedKeyId) ?? null
+  }, [inventory, viewedKeyId])
+
+  const stats = useMemo(() => {
+    if (!inventory) {
+      return { totalRecords: 0, availableKeys: 0, issuedKeys: 0, activeCheckouts: 0 }
+    }
+    const checkoutCount = transactions.filter((t) => t.type === 'checkout').length
+    return computeStats(inventory.keys, checkoutCount)
+  }, [inventory, transactions])
+
+  const openCheckout = (key: KeyRecord) => {
+    setSelectedKey(key)
+    setModalMode('checkout')
+  }
+
+  const openReturn = (key: KeyRecord) => {
+    setViewedKeyId(key.id)
+    setSelectedKey(key)
+    setModalMode('return')
+  }
+
+  const viewKey = (key: KeyRecord) => {
+    setViewedKeyId(key.id)
+  }
+
+  const openRemove = (keys: KeyRecord[]) => {
+    setKeysToRemove(keys)
+    setModalMode('remove')
+  }
+
+  const openBulkRemove = () => {
+    openRemove(selectedKeys)
+  }
+
+  const openAdd = () => {
+    setSelectedKey(null)
+    setModalMode('add')
+  }
+
+  const closeModal = () => {
+    setModalMode(null)
+    setSelectedKey(null)
+    setKeysToRemove([])
+  }
+
+  const clearSelection = () => {
+    setSelectedKeyIds(new Set())
+  }
+
+  const clearTransactionSelection = () => {
+    setSelectedTransactionIds(new Set())
+  }
+
+  const deleteMatchCount = useMemo(
+    () =>
+      selectTransactionsForDeletion(
+        transactions,
+        transactionDeleteFilter,
+        selectedTransactionIds
+      ).length,
+    [transactions, transactionDeleteFilter, selectedTransactionIds]
+  )
+
+  const openDeleteTransactions = () => {
+    setModalMode('deleteTransactions')
+  }
+
+  const handleTransactionDeleteSuccess = async (message: string) => {
+    setStatusMessage(message)
+    setModalMode(null)
+    clearTransactionSelection()
+    await refreshData()
+    setTimeout(() => setStatusMessage(null), 5000)
+  }
+
+  const handleSuccess = async (message: string) => {
+    setStatusMessage(message)
+    closeModal()
+    clearSelection()
+    await refreshData()
+    setTimeout(() => setStatusMessage(null), 4000)
+  }
+
+  const handleExportCsv = async () => {
+    try {
+      setError(null)
+      const result = await window.keysys.exportCsv()
+
+      if (result.canceled) return
+
+      setStatusMessage(
+        `Exported ${result.exportedCount ?? 0} keys to ${result.filePath ?? 'CSV file'}.`
+      )
+      setTimeout(() => setStatusMessage(null), 5000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to export CSV.')
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="app-shell">
+        <div className="loading-state">
+          <div className="loading-emblem" aria-hidden="true" />
+          <p>Initializing Key Control System…</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="app-shell">
+      <Header reportInfo={inventory?.reportInfo ?? null} />
+
+      <main className="main-content">
+        {error && <div className="alert alert-error">{error}</div>}
+        {statusMessage && <div className="alert alert-success">{statusMessage}</div>}
+
+        <StatsBar stats={stats} />
+
+        <nav className="tab-nav" aria-label="Main navigation">
+          <button
+            type="button"
+            className={activeTab === 'inventory' ? 'tab active' : 'tab'}
+            onClick={() => setActiveTab('inventory')}
+          >
+            Key Inventory
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'history' ? 'tab active' : 'tab'}
+            onClick={() => setActiveTab('history')}
+          >
+            Transaction Log
+          </button>
+        </nav>
+
+        {activeTab === 'inventory' ? (
+          <>
+            <div className="toolbar">
+              <label className="search-field">
+                <span className="sr-only">Search keys</span>
+                <input
+                  type="search"
+                  placeholder="Search by key number, room, or description…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </label>
+              <button type="button" className="btn btn-primary" onClick={openAdd}>
+                + Add Key
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => void handleExportCsv()}>
+                Export CSV
+              </button>
+              <span className="result-count">{filteredKeys.length} records</span>
+            </div>
+
+            {selectedKeys.length > 0 && (
+              <div className="selection-bar">
+                <span>{selectedKeys.length} selected</span>
+                <div className="selection-actions">
+                  <button type="button" className="btn btn-sm btn-danger" onClick={openBulkRemove}>
+                    Remove Selected
+                  </button>
+                  <button type="button" className="btn btn-sm btn-secondary" onClick={clearSelection}>
+                    Clear Selection
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <KeyTable
+              keys={filteredKeys}
+              selectedIds={selectedKeyIds}
+              viewedKeyId={viewedKeyId}
+              onSelectionChange={setSelectedKeyIds}
+              onViewKey={viewKey}
+              onCheckout={openCheckout}
+              onReturn={openReturn}
+            />
+
+            <IssuedFormsPanel keyRecord={viewedKey} issuances={issuedForms} />
+
+            <TransactionPanel />
+          </>
+        ) : (
+          <>
+            <div className="toolbar">
+              <label className="filter-field">
+                <span>Delete range</span>
+                <select
+                  value={transactionDeleteFilter}
+                  onChange={(e) =>
+                    setTransactionDeleteFilter(e.target.value as TransactionDeleteFilter)
+                  }
+                >
+                  <option value="selected">Selected only</option>
+                  <option value="last24h">Last 24 hours</option>
+                  <option value="olderThan24h">Older than 24 hours</option>
+                  <option value="all">All transactions</option>
+                </select>
+              </label>
+              <button
+                type="button"
+                className="btn btn-danger"
+                disabled={deleteMatchCount === 0}
+                onClick={openDeleteTransactions}
+              >
+                Delete ({deleteMatchCount})
+              </button>
+              <span className="result-count">{transactions.length} records</span>
+            </div>
+
+            {transactionDeleteFilter === 'selected' && selectedTransactionIds.size > 0 && (
+              <div className="selection-bar">
+                <span>{selectedTransactionIds.size} selected</span>
+                <div className="selection-actions">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-danger"
+                    onClick={openDeleteTransactions}
+                  >
+                    Delete Selected
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    onClick={clearTransactionSelection}
+                  >
+                    Clear Selection
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <HistoryPanel
+              transactions={transactions}
+              selectedIds={selectedTransactionIds}
+              onSelectionChange={setSelectedTransactionIds}
+            />
+          </>
+        )}
+      </main>
+
+      {modalMode === 'checkout' && selectedKey && (
+        <CheckoutModal
+          keyRecord={selectedKey}
+          onClose={closeModal}
+          onSuccess={handleSuccess}
+        />
+      )}
+
+      {modalMode === 'return' && selectedKey && (
+        <ReturnModal
+          keyRecord={selectedKey}
+          issuances={issuedForms}
+          onClose={closeModal}
+          onSuccess={handleSuccess}
+        />
+      )}
+
+      {modalMode === 'add' && (
+        <AddKeyModal onClose={closeModal} onSuccess={handleSuccess} />
+      )}
+
+      {modalMode === 'remove' && keysToRemove.length > 0 && (
+        <RemoveKeysModal
+          keyRecords={keysToRemove}
+          onClose={closeModal}
+          onSuccess={handleSuccess}
+        />
+      )}
+
+      {modalMode === 'deleteTransactions' && (
+        <DeleteTransactionsModal
+          transactions={transactions}
+          filter={transactionDeleteFilter}
+          selectedIds={selectedTransactionIds}
+          onClose={closeModal}
+          onSuccess={handleTransactionDeleteSuccess}
+        />
+      )}
+    </div>
+  )
+}
