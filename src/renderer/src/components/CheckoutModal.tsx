@@ -5,7 +5,7 @@ import { formatHolderLabel } from '@shared/keyUtils'
 interface CheckoutModalProps {
   keyRecord: KeyRecord
   onClose: () => void
-  onSuccess: (message: string) => Promise<void>
+  onSuccess: (message: string, issuanceId?: string) => Promise<void>
 }
 
 export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalProps) {
@@ -13,6 +13,10 @@ export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalPr
   const [holderName, setHolderName] = useState('')
   const [holderUnit, setHolderUnit] = useState('')
   const [purpose, setPurpose] = useState('')
+  const [issuedBy, setIssuedBy] = useState('')
+  const [dutyPhone, setDutyPhone] = useState('')
+  const [orgAccountNumber, setOrgAccountNumber] = useState('')
+  const [returnDate, setReturnDate] = useState('')
   const [quantity, setQuantity] = useState(1)
   const [notes, setNotes] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -24,17 +28,21 @@ export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalPr
     setError(null)
 
     try {
-      await window.keysys.checkoutKey({
+      const transaction = await window.keysys.checkoutKey({
         keyId: keyRecord.id,
         holderName,
         holderRank,
         holderUnit,
         purpose,
         quantity,
-        notes
+        notes,
+        issuedBy,
+        dutyPhone,
+        orgAccountNumber,
+        returnDate
       })
       const holder = formatHolderLabel(holderRank, holderName)
-      await onSuccess(`Key ${keyRecord.keyNumber} checked out to ${holder}.`)
+      await onSuccess(`Key ${keyRecord.keyNumber} checked out to ${holder}.`, transaction.issuanceId)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Checkout failed.')
     } finally {
@@ -45,7 +53,7 @@ export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalPr
   return (
     <div className="modal-overlay" role="presentation" onClick={onClose}>
       <div
-        className="modal"
+        className="modal modal-wide"
         role="dialog"
         aria-labelledby="checkout-title"
         onClick={(e) => e.stopPropagation()}
@@ -60,6 +68,7 @@ export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalPr
         <div className="modal-key-info">
           <span className="mono">{keyRecord.keyNumber}</span>
           <span>{keyRecord.roomNumber ?? 'No room assigned'}</span>
+          <span className="muted">{keyRecord.description ?? 'No description'}</span>
           <span className="muted">{keyRecord.availableQty} available</span>
         </div>
 
@@ -109,15 +118,54 @@ export function CheckoutModal({ keyRecord, onClose, onSuccess }: CheckoutModalPr
           </label>
 
           <label>
-            Quantity
+            Issued by *
             <input
-              type="number"
-              min={1}
-              max={keyRecord.availableQty}
-              value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
+              required
+              value={issuedBy}
+              onChange={(e) => setIssuedBy(e.target.value)}
+              placeholder="Name of person issuing the key"
             />
           </label>
+
+          <div className="form-row form-row-equal">
+            <label>
+              Duty Phone
+              <input
+                value={dutyPhone}
+                onChange={(e) => setDutyPhone(e.target.value)}
+                placeholder="Optional"
+              />
+            </label>
+            <label>
+              Orgn Acct No.
+              <input
+                value={orgAccountNumber}
+                onChange={(e) => setOrgAccountNumber(e.target.value)}
+                placeholder="Optional"
+              />
+            </label>
+          </div>
+
+          <div className="form-row form-row-equal">
+            <label>
+              Quantity
+              <input
+                type="number"
+                min={1}
+                max={keyRecord.availableQty}
+                value={quantity}
+                onChange={(e) => setQuantity(Number(e.target.value))}
+              />
+            </label>
+            <label>
+              Return Date
+              <input
+                type="date"
+                value={returnDate}
+                onChange={(e) => setReturnDate(e.target.value)}
+              />
+            </label>
+          </div>
 
           <label>
             Notes

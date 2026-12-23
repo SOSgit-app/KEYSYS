@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import type { IssuedKeyForm, KeyRecord } from '@shared/types'
-import { formatHolderLabel } from '@shared/keyUtils'
+import { displayOptional, formatHolderLabel } from '@shared/keyUtils'
 import { filterIssuancesForKey } from '@shared/issuanceUtils'
 
 interface ReturnModalProps {
@@ -99,6 +99,11 @@ export function ReturnModal({ keyRecord, issuances, onClose, onSuccess }: Return
               </select>
             </label>
           )}
+
+          <p className="readonly-field">
+            <span>Issued by</span>
+            <strong>{displayOptional(selectedIssuance?.issuedBy)}</strong>
+          </p>
 
           <div className="form-row">
             <label>

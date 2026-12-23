@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import {
   applyCheckout,
+  applyDescriptionUpdate,
   applyReturn,
   canCheckout,
   canReturn,
   computeStats,
   createKeyRecord,
+  displayOptional,
   filterKeys,
   formatHolderLabel,
   makeKeyId,
   normalizeKeyRecord,
   summarizeKeysForRemoval,
   syncReportInfo,
-  validateAddKeyRequest
+  validateAddKeyRequest,
+  validateCheckoutRequest,
+  validateUpdateKeyRequest
 } from '../src/shared/keyUtils'
 import type { KeyRecord } from '../src/shared/types'
 
@@ -204,5 +208,55 @@ describe('add and remove key helpers', () => {
       issuedCount: 2,
       availableCount: 2
     })
+  })
+})
+
+describe('description updates', () => {
+  it('trims description and stores blanks as null without changing quantities', () => {
+    const updated = applyDescriptionUpdate(
+      { ...sampleKey, description: 'Old', availableQty: 1, issuedQty: 1 },
+      '  Classroom door  '
+    )
+
+    expect(updated.description).toBe('Classroom door')
+    expect(updated.keyNumber).toBe(sampleKey.keyNumber)
+    expect(updated.availableQty).toBe(1)
+    expect(updated.issuedQty).toBe(1)
+    expect(updated.totalQty).toBe(sampleKey.totalQty)
+    expect(applyDescriptionUpdate(sampleKey, '   ').description).toBeNull()
+  })
+
+  it('requires a key id to update a description', () => {
+    expect(validateUpdateKeyRequest({ keyId: '', description: 'New' })).toBe(
+      'Key record is required.'
+    )
+    expect(validateUpdateKeyRequest({ keyId: '126A1::102::0', description: 'New' })).toBeNull()
+  })
+})
+
+describe('checkout validation', () => {
+  const validRequest = {
+    keyId: '126A1::102::0',
+    holderName: 'Smith, John A',
+    holderRank: 'SSgt',
+    holderUnit: '42 TRS',
+    purpose: 'Duty',
+    quantity: 1,
+    issuedBy: 'TSgt Rivera'
+  }
+
+  it('requires issued by and the existing holder fields', () => {
+    expect(validateCheckoutRequest({ ...validRequest, issuedBy: '  ' })).toBe(
+      'Issued by is required.'
+    )
+    expect(validateCheckoutRequest(validRequest)).toBeNull()
+  })
+})
+
+describe('displayOptional', () => {
+  it('shows an em dash when a value is missing', () => {
+    expect(displayOptional(undefined)).toBe('—')
+    expect(displayOptional('')).toBe('—')
+    expect(displayOptional('  Rivera ')).toBe('Rivera')
   })
 })

@@ -12,11 +12,13 @@ import { ReturnModal } from './components/ReturnModal'
 import { AddKeyModal } from './components/AddKeyModal'
 import { RemoveKeysModal } from './components/RemoveKeysModal'
 import { IssuedFormsPanel } from './components/IssuedFormsPanel'
+import { EditKeyModal } from './components/EditKeyModal'
+import { ReceiptPromptModal } from './components/ReceiptPromptModal'
 
 import { DeleteTransactionsModal } from './components/DeleteTransactionsModal'
 
 type Tab = 'inventory' | 'history'
-type ModalMode = 'checkout' | 'return' | 'add' | 'remove' | 'deleteTransactions'
+type ModalMode = 'checkout' | 'return' | 'add' | 'edit' | 'remove' | 'deleteTransactions'
 
 export default function App() {
   const [inventory, setInventory] = useState<InventoryData | null>(null)
@@ -31,6 +33,9 @@ export default function App() {
   const [transactionDeleteFilter, setTransactionDeleteFilter] =
     useState<TransactionDeleteFilter>('selected')
   const [keysToRemove, setKeysToRemove] = useState<KeyRecord[]>([])
+  const [pendingReceipt, setPendingReceipt] = useState<{ issuanceId: string; keyNumber: string } | null>(
+    null
+  )
   const [modalMode, setModalMode] = useState<ModalMode | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -144,6 +149,11 @@ export default function App() {
     setModalMode('add')
   }
 
+  const openEdit = (key: KeyRecord) => {
+    setSelectedKey(key)
+    setModalMode('edit')
+  }
+
   const closeModal = () => {
     setModalMode(null)
     setSelectedKey(null)
@@ -180,11 +190,15 @@ export default function App() {
     setTimeout(() => setStatusMessage(null), 5000)
   }
 
-  const handleSuccess = async (message: string) => {
+  const handleSuccess = async (message: string, issuanceId?: string) => {
+    const issuedKeyNumber = selectedKey?.keyNumber
     setStatusMessage(message)
     closeModal()
     clearSelection()
     await refreshData()
+    if (issuanceId && issuedKeyNumber) {
+      setPendingReceipt({ issuanceId, keyNumber: issuedKeyNumber })
+    }
     setTimeout(() => setStatusMessage(null), 4000)
   }
 
@@ -285,9 +299,18 @@ export default function App() {
               onViewKey={viewKey}
               onCheckout={openCheckout}
               onReturn={openReturn}
+              onEdit={openEdit}
             />
 
-            <IssuedFormsPanel keyRecord={viewedKey} issuances={issuedForms} />
+            <IssuedFormsPanel
+              keyRecord={viewedKey}
+              issuances={issuedForms}
+              onStatus={(message) => {
+                setStatusMessage(message)
+                setTimeout(() => setStatusMessage(null), 5000)
+              }}
+              onError={setError}
+            />
 
             <TransactionPanel />
           </>
@@ -369,6 +392,23 @@ export default function App() {
 
       {modalMode === 'add' && (
         <AddKeyModal onClose={closeModal} onSuccess={handleSuccess} />
+      )}
+
+      {modalMode === 'edit' && selectedKey && (
+        <EditKeyModal keyRecord={selectedKey} onClose={closeModal} onSuccess={handleSuccess} />
+      )}
+
+      {pendingReceipt && (
+        <ReceiptPromptModal
+          issuanceId={pendingReceipt.issuanceId}
+          keyNumber={pendingReceipt.keyNumber}
+          onClose={() => setPendingReceipt(null)}
+          onStatus={(message) => {
+            setStatusMessage(message)
+            setTimeout(() => setStatusMessage(null), 5000)
+          }}
+          onError={setError}
+        />
       )}
 
       {modalMode === 'remove' && keysToRemove.length > 0 && (

@@ -1,5 +1,5 @@
-import type { IssuedKeyForm, Transaction } from './types'
-import { formatHolderLabel, formatTimestamp } from './keyUtils'
+import type { CheckoutRequest, IssuedKeyForm, KeyRecord, Transaction } from './types'
+import { formatHolderLabel, formatTimestamp, normalizeDescription } from './keyUtils'
 
 export function rebuildIssuancesFromTransactions(transactions: Transaction[]): IssuedKeyForm[] {
   const sorted = [...transactions].sort((a, b) => a.timestamp.localeCompare(b.timestamp))
@@ -18,7 +18,12 @@ export function rebuildIssuancesFromTransactions(transactions: Transaction[]): I
         purpose: tx.purpose,
         quantity: tx.quantity,
         checkedOutAt: tx.timestamp,
-        notes: tx.notes
+        notes: tx.notes,
+        issuedBy: tx.issuedBy ?? '',
+        description: tx.description ?? null,
+        dutyPhone: tx.dutyPhone ?? '',
+        orgAccountNumber: tx.orgAccountNumber ?? '',
+        returnDate: tx.returnDate ?? ''
       })
       continue
     }
@@ -71,15 +76,19 @@ export function applyReturnToIssuance(
 }
 
 export function createIssuedKeyForm(
-  key: { id: string; keyNumber: string; roomNumber: string | null },
-  request: {
-    holderName: string
-    holderRank: string
-    holderUnit: string
-    purpose: string
-    quantity: number
-    notes?: string
-  },
+  key: Pick<KeyRecord, 'id' | 'keyNumber' | 'roomNumber'> & { description?: string | null },
+  request: Pick<
+    CheckoutRequest,
+    | 'holderName'
+    | 'holderRank'
+    | 'holderUnit'
+    | 'purpose'
+    | 'quantity'
+    | 'notes'
+    | 'dutyPhone'
+    | 'orgAccountNumber'
+    | 'returnDate'
+  > & { issuedBy?: string },
   issuanceId: string,
   checkedOutAt: string
 ): IssuedKeyForm {
@@ -94,6 +103,18 @@ export function createIssuedKeyForm(
     purpose: request.purpose.trim(),
     quantity: request.quantity,
     checkedOutAt,
-    notes: request.notes?.trim() ?? ''
+    notes: request.notes?.trim() ?? '',
+    issuedBy: request.issuedBy?.trim() ?? '',
+    description: normalizeDescription(key.description),
+    dutyPhone: request.dutyPhone?.trim() ?? '',
+    orgAccountNumber: request.orgAccountNumber?.trim() ?? '',
+    returnDate: request.returnDate?.trim() ?? ''
   }
+}
+
+export function findIssuance(
+  issuances: IssuedKeyForm[],
+  issuanceId: string
+): IssuedKeyForm | undefined {
+  return issuances.find((issuance) => issuance.id === issuanceId)
 }

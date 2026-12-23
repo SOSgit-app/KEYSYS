@@ -38,6 +38,11 @@ export interface Transaction {
   timestamp: string
   notes: string
   issuanceId?: string
+  issuedBy?: string
+  description?: string | null
+  dutyPhone?: string
+  orgAccountNumber?: string
+  returnDate?: string
 }
 
 export interface IssuedKeyForm {
@@ -52,6 +57,11 @@ export interface IssuedKeyForm {
   quantity: number
   checkedOutAt: string
   notes: string
+  issuedBy?: string
+  description?: string | null
+  dutyPhone?: string
+  orgAccountNumber?: string
+  returnDate?: string
 }
 
 export interface CheckoutRequest {
@@ -62,6 +72,10 @@ export interface CheckoutRequest {
   purpose: string
   quantity: number
   notes?: string
+  issuedBy: string
+  dutyPhone?: string
+  orgAccountNumber?: string
+  returnDate?: string
 }
 
 export interface ReturnRequest {
@@ -78,6 +92,11 @@ export interface AddKeyRequest {
   roomNumber?: string
   description?: string
   totalQty: number
+}
+
+export interface UpdateKeyRequest {
+  keyId: string
+  description: string | null
 }
 
 export interface RemoveKeysRequest {
@@ -99,6 +118,20 @@ export interface ExportCsvResult {
   canceled: boolean
   filePath?: string
   exportedCount?: number
+}
+
+export interface HandReceiptRequest {
+  issuanceId: string
+}
+
+export interface HandReceiptSaveResult {
+  canceled: boolean
+  filePath?: string
+}
+
+export interface HandReceiptPrintResult {
+  printed: boolean
+  canceled?: boolean
 }
 
 export interface SaveBackupResult {
@@ -141,9 +174,12 @@ export interface KeysysAPI {
   checkoutKey: (request: CheckoutRequest) => Promise<Transaction>
   returnKey: (request: ReturnRequest) => Promise<Transaction>
   addKey: (request: AddKeyRequest) => Promise<KeyRecord>
+  updateKey: (request: UpdateKeyRequest) => Promise<KeyRecord>
   removeKeys: (request: RemoveKeysRequest) => Promise<{ removedCount: number }>
   deleteTransactions: (request: DeleteTransactionsRequest) => Promise<DeleteTransactionsResult>
   exportCsv: () => Promise<ExportCsvResult>
+  saveHandReceipt: (request: HandReceiptRequest) => Promise<HandReceiptSaveResult>
+  printHandReceipt: (request: HandReceiptRequest) => Promise<HandReceiptPrintResult>
   searchKeys: (query: string) => Promise<KeyRecord[]>
   onBackupSaved: (callback: (result: SaveBackupResult) => void) => () => void
   onBackupRestored: (callback: (result: RestoreBackupResult) => void) => () => void

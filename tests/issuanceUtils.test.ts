@@ -57,6 +57,29 @@ describe('rebuildIssuancesFromTransactions', () => {
     expect(issuances.find((form) => form.id === 'issue-1')?.quantity).toBe(1)
     expect(issuances.find((form) => form.id === 'issue-2')?.quantity).toBe(1)
   })
+
+  it('rebuilds issuer, description, and receipt fields from checkout transactions', () => {
+    const issuances = rebuildIssuancesFromTransactions([
+      checkoutTx({
+        id: 'issue-1',
+        keyId: 'key-1',
+        quantity: 1,
+        issuedBy: 'TSgt Rivera',
+        description: 'Classroom',
+        dutyPhone: '555-0100',
+        orgAccountNumber: '1234',
+        returnDate: '2026-06-12'
+      })
+    ])
+
+    expect(issuances[0]).toMatchObject({
+      issuedBy: 'TSgt Rivera',
+      description: 'Classroom',
+      dutyPhone: '555-0100',
+      orgAccountNumber: '1234',
+      returnDate: '2026-06-12'
+    })
+  })
 })
 
 describe('applyReturnToIssuance', () => {
@@ -68,7 +91,8 @@ describe('applyReturnToIssuance', () => {
         holderRank: 'SSgt',
         holderUnit: '42 TRS',
         purpose: 'Duty',
-        quantity: 2
+        quantity: 2,
+        issuedBy: 'TSgt Rivera'
       },
       'issue-1',
       '2026-06-05T10:00:00.000Z'

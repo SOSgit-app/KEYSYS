@@ -1,5 +1,5 @@
 import type { Transaction } from '@shared/types'
-import { formatTimestamp } from '@shared/keyUtils'
+import { displayOptional, formatTimestamp } from '@shared/keyUtils'
 
 interface HistoryPanelProps {
   transactions: Transaction[]
@@ -68,6 +68,7 @@ export function HistoryPanel({
             <th>Rank</th>
             <th>Name</th>
             <th>Unit</th>
+            <th>Issued by</th>
             <th>Qty</th>
             <th>Purpose / Notes</th>
           </tr>
@@ -98,6 +99,7 @@ export function HistoryPanel({
                 <td>{tx.holderRank || '—'}</td>
                 <td>{tx.holderName}</td>
                 <td>{tx.holderUnit || '—'}</td>
+                <td>{displayOptional(tx.issuedBy)}</td>
                 <td>{tx.quantity}</td>
                 <td>{tx.purpose || tx.notes || '—'}</td>
               </tr>
