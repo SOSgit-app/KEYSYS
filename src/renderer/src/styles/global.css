@@ -678,6 +678,8 @@ body {
   border-radius: 10px;
   width: 100%;
   max-width: 480px;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
   box-shadow: var(--shadow);
 }
 
@@ -728,6 +730,36 @@ body {
   gap: 0.75rem;
 }
 
+.form-row-equal {
+  grid-template-columns: 1fr 1fr;
+}
+
+.readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.readonly-field strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.issued-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
 .modal-form label {
   display: flex;
   flex-direction: column;
@@ -739,7 +771,8 @@ body {
 }
 
 .modal-form input,
-.modal-form textarea {
+.modal-form textarea,
+.modal-form select {
   padding: 0.55rem 0.75rem;
   background: var(--af-blue-dark);
   border: 1px solid var(--border);
@@ -750,7 +783,8 @@ body {
 }
 
 .modal-form input:focus,
-.modal-form textarea:focus {
+.modal-form textarea:focus,
+.modal-form select:focus {
   outline: none;
   border-color: var(--af-blue-light);
 }

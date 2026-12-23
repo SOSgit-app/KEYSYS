@@ -31,7 +31,8 @@ const tableProps = {
   onSelectionChange: vi.fn(),
   onViewKey: vi.fn(),
   onCheckout: vi.fn(),
-  onReturn: vi.fn()
+  onReturn: vi.fn(),
+  onEdit: vi.fn()
 }
 
 describe('StatsBar', () => {
@@ -62,8 +63,19 @@ describe('KeyTable', () => {
     expect(screen.getByText('126A1')).toBeInTheDocument()
     expect(screen.getByText('102')).toBeInTheDocument()
     expect(screen.getByText('Classroom')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Check Out' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Return' })).toBeDisabled()
+  })
+
+  it('calls onEdit when Edit is clicked', async () => {
+    const user = userEvent.setup()
+    const onEdit = vi.fn()
+
+    render(<KeyTable keys={[mockKey]} {...tableProps} onEdit={onEdit} />)
+
+    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    expect(onEdit).toHaveBeenCalledWith(mockKey)
   })
 
   it('calls onCheckout when Check Out is clicked', async () => {

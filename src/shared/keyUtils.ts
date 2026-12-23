@@ -1,4 +1,4 @@
-import type { AddKeyRequest, KeyRecord, ReportInfo } from './types'
+import type { AddKeyRequest, CheckoutRequest, KeyRecord, ReportInfo, UpdateKeyRequest } from './types'
 
 export function makeKeyId(keyNumber: string, roomNumber: string | null, index: number): string {
   const room = roomNumber ?? 'none'
@@ -96,6 +96,40 @@ export function formatHolderLabel(rank: string | undefined, name: string): strin
   const trimmedName = name.trim()
   if (trimmedRank && trimmedName) return `${trimmedRank} ${trimmedName}`
   return trimmedRank || trimmedName
+}
+
+export function displayOptional(value: string | null | undefined): string {
+  const trimmed = value?.trim()
+  return trimmed ? trimmed : '—'
+}
+
+export function normalizeDescription(description: string | null | undefined): string | null {
+  const trimmed = description?.trim()
+  return trimmed ? trimmed : null
+}
+
+export function applyDescriptionUpdate(key: KeyRecord, description: string | null | undefined): KeyRecord {
+  return {
+    ...key,
+    description: normalizeDescription(description)
+  }
+}
+
+export function validateUpdateKeyRequest(request: UpdateKeyRequest): string | null {
+  if (!request.keyId?.trim()) return 'Key record is required.'
+  return null
+}
+
+export function validateCheckoutRequest(request: CheckoutRequest): string | null {
+  if (!request.holderRank.trim()) return 'Rank is required.'
+  if (!request.holderName.trim()) return 'Name is required.'
+  if (!request.holderUnit.trim()) return 'Unit / organization is required.'
+  if (!request.purpose.trim()) return 'Purpose of issue is required.'
+  if (!request.issuedBy.trim()) return 'Issued by is required.'
+  if (!Number.isInteger(request.quantity) || request.quantity < 1) {
+    return 'Quantity must be at least 1.'
+  }
+  return null
 }
 
 export function validateAddKeyRequest(request: AddKeyRequest): string | null {

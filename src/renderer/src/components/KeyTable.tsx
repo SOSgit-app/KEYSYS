@@ -8,6 +8,7 @@ interface KeyTableProps {
   onViewKey: (key: KeyRecord) => void
   onCheckout: (key: KeyRecord) => void
   onReturn: (key: KeyRecord) => void
+  onEdit: (key: KeyRecord) => void
 }
 
 function locationLabel(key: KeyRecord): string {
@@ -22,7 +23,8 @@ export function KeyTable({
   onSelectionChange,
   onViewKey,
   onCheckout,
-  onReturn
+  onReturn,
+  onEdit
 }: KeyTableProps) {
   if (keys.length === 0) {
     return (
@@ -121,6 +123,13 @@ export function KeyTable({
                 </td>
                 <td>{key.totalQty}</td>
                 <td className="actions-cell" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    onClick={() => onEdit(key)}
+                  >
+                    Edit
+                  </button>
                   <button
                     type="button"
                     className="btn btn-sm btn-primary"

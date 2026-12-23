@@ -3,10 +3,12 @@ import type {
   AddKeyRequest,
   CheckoutRequest,
   DeleteTransactionsRequest,
+  HandReceiptRequest,
   RemoveKeysRequest,
   RestoreBackupResult,
   ReturnRequest,
-  SaveBackupResult
+  SaveBackupResult,
+  UpdateKeyRequest
 } from '../shared/types'
 
 function subscribe<T>(channel: string, callback: (payload: T) => void): () => void {
@@ -27,10 +29,13 @@ const keysys = {
   checkoutKey: (request: CheckoutRequest) => ipcRenderer.invoke('keys:checkout', request),
   returnKey: (request: ReturnRequest) => ipcRenderer.invoke('keys:return', request),
   addKey: (request: AddKeyRequest) => ipcRenderer.invoke('keys:add', request),
+  updateKey: (request: UpdateKeyRequest) => ipcRenderer.invoke('keys:update', request),
   removeKeys: (request: RemoveKeysRequest) => ipcRenderer.invoke('keys:remove', request),
   deleteTransactions: (request: DeleteTransactionsRequest) =>
     ipcRenderer.invoke('transactions:delete', request),
   exportCsv: () => ipcRenderer.invoke('inventory:exportCsv'),
+  saveHandReceipt: (request: HandReceiptRequest) => ipcRenderer.invoke('receipt:save', request),
+  printHandReceipt: (request: HandReceiptRequest) => ipcRenderer.invoke('receipt:print', request),
   onBackupSaved: (callback: (result: SaveBackupResult) => void) =>
     subscribe<SaveBackupResult>('backup:saved', callback),
   onBackupRestored: (callback: (result: RestoreBackupResult) => void) =>

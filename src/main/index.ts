@@ -1,25 +1,34 @@
 import { app, BrowserWindow, dialog, ipcMain } from 'electron'
 import { join } from 'path'
 import { writeFileSync } from 'fs'
+import { tmpdir } from 'os'
 import { getAppIconPath } from './iconPath'
 import type {
   AddKeyRequest,
   CheckoutRequest,
   DeleteTransactionsRequest,
+  HandReceiptRequest,
   RemoveKeysRequest,
   ReturnRequest,
-  Transaction
+  Transaction,
+  UpdateKeyRequest
 } from '../shared/types'
 import {
   applyCheckout,
+  applyDescriptionUpdate,
   applyReturn,
   canCheckout,
   canReturn,
   createKeyRecord,
   filterKeys,
+  normalizeDescription,
   syncReportInfo,
-  validateAddKeyRequest
+  validateAddKeyRequest,
+  validateCheckoutRequest,
+  validateUpdateKeyRequest
 } from '../shared/keyUtils'
+import { buildHandReceiptData, defaultHandReceiptFilename } from '../shared/receiptUtils'
+import { generateHandReceiptPdf } from '../shared/receiptPdf'
 import { defaultCsvFilename, keysToCsv } from '../shared/csvUtils'
 import {
   getBackupsDir,
@@ -37,6 +46,7 @@ import {
 import {
   applyReturnToIssuance,
   createIssuedKeyForm,
+  findIssuance,
   rebuildIssuancesFromTransactions
 } from '../shared/issuanceUtils'
 import {
@@ -158,6 +168,9 @@ function registerIpcHandlers(): void {
   })
 
   ipcMain.handle('keys:checkout', (_event, request: CheckoutRequest) => {
+    const validationError = validateCheckoutRequest(request)
+    if (validationError) throw new Error(validationError)
+
     const inventory = readInventory()
     const keyIndex = inventory.keys.findIndex((key) => key.id === request.keyId)
     if (keyIndex === -1) throw new Error('Key record not found.')
@@ -173,6 +186,7 @@ function registerIpcHandlers(): void {
 
     const issuanceId = crypto.randomUUID()
     const timestamp = new Date().toISOString()
+    const description = normalizeDescription(key.description)
 
     const transaction: Transaction = {
       id: crypto.randomUUID(),
@@ -187,7 +201,12 @@ function registerIpcHandlers(): void {
       quantity: request.quantity,
       timestamp,
       notes: request.notes?.trim() ?? '',
-      issuanceId
+      issuanceId,
+      issuedBy: request.issuedBy.trim(),
+      description,
+      dutyPhone: request.dutyPhone?.trim() ?? '',
+      orgAccountNumber: request.orgAccountNumber?.trim() ?? '',
+      returnDate: request.returnDate?.trim() ?? ''
     }
 
     const issuances = readIssuances()
@@ -217,8 +236,10 @@ function registerIpcHandlers(): void {
     inventory.keys[keyIndex] = updatedKey
     writeInventory(inventory)
 
+    const currentIssuances = readIssuances()
+    const issuance = findIssuance(currentIssuances, request.issuanceId)
     const issuances = applyReturnToIssuance(
-      readIssuances(),
+      currentIssuances,
       request.issuanceId,
       request.quantity
     )
@@ -232,11 +253,14 @@ function registerIpcHandlers(): void {
       type: 'return',
       holderName: request.holderName.trim(),
       holderRank: request.holderRank.trim(),
-      holderUnit: '',
+      holderUnit: issuance?.holderUnit ?? '',
       purpose: '',
       quantity: request.quantity,
       timestamp: new Date().toISOString(),
-      notes: request.notes?.trim() ?? ''
+      notes: request.notes?.trim() ?? '',
+      issuanceId: request.issuanceId,
+      issuedBy: issuance?.issuedBy ?? '',
+      description: issuance?.description ?? key.description
     }
 
     const transactions = readTransactions()
@@ -244,6 +268,21 @@ function registerIpcHandlers(): void {
     writeTransactions(transactions)
 
     return transaction
+  })
+
+  ipcMain.handle('keys:update', (_event, request: UpdateKeyRequest) => {
+    const validationError = validateUpdateKeyRequest(request)
+    if (validationError) throw new Error(validationError)
+
+    const inventory = readInventory()
+    const keyIndex = inventory.keys.findIndex((key) => key.id === request.keyId)
+    if (keyIndex === -1) throw new Error('Key record not found.')
+
+    const updatedKey = applyDescriptionUpdate(inventory.keys[keyIndex], request.description)
+    inventory.keys[keyIndex] = updatedKey
+    writeInventory(inventory)
+
+    return updatedKey
   })
 
   ipcMain.handle('keys:add', (_event, request: AddKeyRequest) => {
@@ -304,6 +343,70 @@ function registerIpcHandlers(): void {
     const { shell } = await import('electron')
     await shell.openPath(getProfileDir())
   })
+
+  ipcMain.handle('receipt:save', async (_event, request: HandReceiptRequest) => {
+    const { pdfBytes, filename } = await buildReceiptPdfForIssuance(request.issuanceId)
+    const parentWindow = getParentWindow()
+    const { canceled, filePath } = await dialog.showSaveDialog(parentWindow, {
+      title: 'Save Key Hand Receipt',
+      defaultPath: join(app.getPath('documents'), filename),
+      filters: [{ name: 'PDF Files', extensions: ['pdf'] }]
+    })
+
+    if (canceled || !filePath) {
+      return { canceled: true }
+    }
+
+    writeFileSync(filePath, pdfBytes)
+    return { canceled: false, filePath }
+  })
+
+  ipcMain.handle('receipt:print', async (_event, request: HandReceiptRequest) => {
+    const { pdfBytes } = await buildReceiptPdfForIssuance(request.issuanceId)
+    const tempPath = join(tmpdir(), `keysys-hand-receipt-${Date.now()}.pdf`)
+    writeFileSync(tempPath, pdfBytes)
+
+    const printWindow = new BrowserWindow({
+      show: false,
+      webPreferences: {
+        sandbox: true
+      }
+    })
+
+    try {
+      await printWindow.loadFile(tempPath)
+      const result = await new Promise<{ printed: boolean; canceled?: boolean }>((resolve, reject) => {
+        printWindow.webContents.print({ silent: false, printBackground: true }, (success, failureReason) => {
+          if (!success && failureReason && failureReason !== 'cancelled') {
+            reject(new Error(failureReason))
+            return
+          }
+          resolve({ printed: success, canceled: !success })
+        })
+      })
+      return result
+    } finally {
+      if (!printWindow.isDestroyed()) printWindow.close()
+    }
+  })
+}
+
+async function buildReceiptPdfForIssuance(issuanceId: string): Promise<{
+  pdfBytes: Uint8Array
+  filename: string
+}> {
+  const issuance = findIssuance(readIssuances(), issuanceId)
+  if (!issuance) throw new Error('Issued key form not found.')
+
+  const inventory = readInventory()
+  const currentKey = inventory.keys.find((key) => key.id === issuance.keyId) ?? null
+  const receiptData = buildHandReceiptData(issuance, currentKey)
+  const pdfBytes = await generateHandReceiptPdf(receiptData)
+
+  return {
+    pdfBytes,
+    filename: defaultHandReceiptFilename(issuance.keyNumber, issuance.checkedOutAt)
+  }
 }
 
 app.whenReady().then(() => {
