@@ -163,6 +163,29 @@ export interface InventoryStats {
   activeCheckouts: number
 }
 
+export type UpdateState =
+  | 'idle'
+  | 'checking'
+  | 'available'
+  | 'not-available'
+  | 'downloading'
+  | 'downloaded'
+  | 'unavailable'
+  | 'error'
+
+export interface UpdateStatus {
+  state: UpdateState
+  version?: string
+  percent?: number
+  message?: string
+  releaseNotes?: string
+}
+
+export interface AppVersionInfo {
+  version: string
+  packaged: boolean
+}
+
 export interface KeysysAPI {
   getInventory: () => Promise<InventoryData>
   getTransactions: () => Promise<Transaction[]>
@@ -181,9 +204,14 @@ export interface KeysysAPI {
   saveHandReceipt: (request: HandReceiptRequest) => Promise<HandReceiptSaveResult>
   printHandReceipt: (request: HandReceiptRequest) => Promise<HandReceiptPrintResult>
   searchKeys: (query: string) => Promise<KeyRecord[]>
+  getAppVersion: () => Promise<AppVersionInfo>
+  getUpdateStatus: () => Promise<UpdateStatus>
+  checkForUpdates: () => Promise<UpdateStatus>
+  installUpdate: () => Promise<void>
   onBackupSaved: (callback: (result: SaveBackupResult) => void) => () => void
   onBackupRestored: (callback: (result: RestoreBackupResult) => void) => () => void
   onBackupError: (callback: (error: { message: string }) => void) => () => void
+  onUpdateStatus: (callback: (status: UpdateStatus) => void) => () => void
 }
 
 declare global {

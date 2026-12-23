@@ -8,7 +8,8 @@ import type {
   RestoreBackupResult,
   ReturnRequest,
   SaveBackupResult,
-  UpdateKeyRequest
+  UpdateKeyRequest,
+  UpdateStatus
 } from '../shared/types'
 
 function subscribe<T>(channel: string, callback: (payload: T) => void): () => void {
@@ -41,7 +42,13 @@ const keysys = {
   onBackupRestored: (callback: (result: RestoreBackupResult) => void) =>
     subscribe<RestoreBackupResult>('backup:restored', callback),
   onBackupError: (callback: (error: { message: string }) => void) =>
-    subscribe<{ message: string }>('backup:error', callback)
+    subscribe<{ message: string }>('backup:error', callback),
+  getAppVersion: () => ipcRenderer.invoke('app:getVersion'),
+  getUpdateStatus: () => ipcRenderer.invoke('update:getStatus'),
+  checkForUpdates: () => ipcRenderer.invoke('update:check'),
+  installUpdate: () => ipcRenderer.invoke('update:install'),
+  onUpdateStatus: (callback: (status: UpdateStatus) => void) =>
+    subscribe<UpdateStatus>('update:status', callback)
 }
 
 contextBridge.exposeInMainWorld('keysys', keysys)

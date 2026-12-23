@@ -5,6 +5,7 @@ import {
   restoreBackupFromFile,
   saveBackup
 } from './profile'
+import { checkForUpdates } from './updater'
 
 function getParentWindow(): BrowserWindow {
   const window = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
@@ -116,6 +117,33 @@ export function createApplicationMenu(): void {
         { role: 'zoomOut' },
         { type: 'separator' },
         { role: 'togglefullscreen' }
+      ]
+    },
+    {
+      label: 'Help',
+      submenu: [
+        {
+          label: 'Check for Updates…',
+          click: () => void checkForUpdates({ silent: false })
+        },
+        { type: 'separator' },
+        {
+          label: 'About KEYSYS',
+          click: () => {
+            const parent = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
+            const options = {
+              type: 'info' as const,
+              title: 'About KEYSYS',
+              message: `KEYSYS ${app.getVersion()}`,
+              detail: 'Air Force Key Checkout and Tracking System'
+            }
+            if (parent) {
+              void dialog.showMessageBox(parent, options)
+            } else {
+              void dialog.showMessageBox(options)
+            }
+          }
+        }
       ]
     }
   ]

@@ -581,6 +581,31 @@ body {
   color: #6fcf97;
 }
 
+.alert-update {
+  background: rgba(0, 94, 184, 0.18);
+  border: 1px solid var(--af-blue-light);
+  color: #d6e8ff;
+}
+
+.update-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.update-banner-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.update-notes {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
 /* Info panel */
 .info-panel {
   margin-top: 1.5rem;
