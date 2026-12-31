@@ -5,8 +5,11 @@
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
+    "dev:web": "vite --config vite.web.config.ts",
     "build": "electron-vite build",
+    "build:web": "vite build --config vite.web.config.ts",
     "preview": "electron-vite preview",
+    "preview:web": "vite preview --config vite.web.config.ts",
     "icons:generate": "node scripts/generate-icon.mjs",
     "dist": "npm run build && electron-builder --win --publish never",
     "test": "vitest run",

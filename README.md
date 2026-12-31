@@ -2,6 +2,8 @@
 
 Air Force–themed Electron desktop application for managing facility key inventory, checkouts, and returns.
 
+A static web build of the same UI is published on GitHub Pages at [https://sosgit-app.github.io/KEYSYS/](https://sosgit-app.github.io/KEYSYS/). The web version stores data in each browser (IndexedDB). Use **Save Backup** / **Restore Backup** or CSV export to move records between machines. Clearing site data resets that browser to the seed inventory.
+
 ## Prerequisites
 
 - Node.js 20+
@@ -13,8 +15,11 @@ Air Force–themed Electron desktop application for managing facility key invent
 # Install dependencies
 npm install
 
-# Launch the app in development mode
+# Launch the desktop app in development mode
 npm run dev
+
+# Launch the browser UI in development mode
+npm run dev:web
 ```
 
 On first launch, the app copies `key_inventory.json` into your user data folder and uses that as the live inventory database. All checkouts and returns are persisted to `transactions.json` alongside it.
@@ -40,6 +45,8 @@ Tests live in the `tests/` directory:
 | File | Coverage |
 |---|---|
 | `tests/keyUtils.test.ts` | Shared business logic (search, checkout/return rules, stats) |
+| `tests/keysysService.test.ts` | Shared checkout/return operations used by desktop and web |
+| `tests/browserApi.test.ts` | Browser API fallbacks |
 | `tests/components.test.tsx` | React UI components (StatsBar, KeyTable) |
 
 ## Scripts
@@ -47,8 +54,11 @@ Tests live in the `tests/` directory:
 | Command | Description |
 |---|---|
 | `npm run dev` | Start Electron + Vite dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
+| `npm run dev:web` | Start the browser UI at `/KEYSYS/` |
+| `npm run build` | Production Electron build |
+| `npm run build:web` | Static web build into `dist-web/` |
+| `npm run preview` | Preview production Electron build |
+| `npm run preview:web` | Preview the static web build |
 | `npm run dist` | Build the Windows NSIS installer into `dist/` |
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Vitest in watch mode |
@@ -61,7 +71,7 @@ Tests live in the `tests/` directory:
 - **Check Out** — Issue keys with holder name, unit, purpose, and quantity
 - **Return** — Accept key returns and restore inventory counts
 - **Transaction Log** — Full audit trail of all checkout/return activity
-- **Persistent Storage** — Inventory and transactions saved locally via Electron userData
+- **Persistent Storage** — Desktop builds save inventory and transactions in the Electron userData folder. The GitHub Pages build stores the same records in the browser.
 - **In-app updates** — Installed Windows builds check GitHub Releases and can install a newer version
 
 ## Project Structure
@@ -72,7 +82,7 @@ KEYSYS/
 ├── src/
 │   ├── main/               # Electron main process + IPC handlers
 │   ├── preload/            # Secure context bridge
-│   ├── renderer/           # React UI
+│   ├── renderer/           # React UI (desktop + web)
 │   └── shared/             # Types and business logic
 ├── tests/                  # Vitest unit & component tests
 └── vitest.config.ts
@@ -105,6 +115,19 @@ profile/
 | **Help → Check for Updates…** | — | Looks for a newer GitHub Release and offers to install it |
 
 Changes (checkouts, returns, add/remove keys) are saved automatically to `current/`. Use **Save Backup** when you want a restore point before major edits.
+
+## Web version (GitHub Pages)
+
+The browser build is served at [https://sosgit-app.github.io/KEYSYS/](https://sosgit-app.github.io/KEYSYS/).
+
+- First visit seeds inventory from the public `key_inventory.json` in this repository.
+- Checkouts, returns, and inventory edits stay in **that browser’s** IndexedDB storage.
+- **Save Backup** downloads a JSON snapshot. **Restore Backup** loads a snapshot from another browser or from the desktop app.
+- **Export CSV** downloads the current inventory.
+- Hand receipts download or open as PDFs in the browser.
+- Desktop-only features such as the File menu, profile folder, and in-app updates are replaced with the web controls above.
+
+GitHub Actions (`.github/workflows/pages.yml`) builds and deploys the site on pushes to `main`. If Pages is not enabled yet, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 
 ## Install and Releases
 
