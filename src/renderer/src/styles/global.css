@@ -227,6 +227,26 @@ body {
   color: white;
 }
 
+.web-storage-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(0, 94, 184, 0.18);
+  border: 1px solid rgba(0, 94, 184, 0.45);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.web-storage-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
 /* Toolbar */
 .toolbar {
   display: flex;

@@ -24,6 +24,7 @@ import { ReceiptPromptModal } from './components/ReceiptPromptModal'
 import { UpdateBanner } from './components/UpdateBanner'
 
 import { DeleteTransactionsModal } from './components/DeleteTransactionsModal'
+import { isWebRuntime } from './web/install'
 
 type Tab = 'inventory' | 'history'
 type ModalMode = 'checkout' | 'return' | 'add' | 'edit' | 'remove' | 'deleteTransactions'
@@ -236,6 +237,45 @@ export default function App() {
     }
   }
 
+  const handleSaveBackup = async () => {
+    try {
+      setError(null)
+      await window.keysys.saveBackup()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save backup.')
+    }
+  }
+
+  const handleRestoreBackup = async () => {
+    try {
+      setError(null)
+      const result = await window.keysys.restoreBackup()
+      if (result.canceled) return
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to restore backup.')
+    }
+  }
+
+  useEffect(() => {
+    if (!isWebRuntime()) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return
+      const key = event.key.toLowerCase()
+      if (key === 's') {
+        event.preventDefault()
+        void handleSaveBackup()
+      }
+      if (key === 'o') {
+        event.preventDefault()
+        void handleRestoreBackup()
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   if (loading) {
     return (
       <div className="app-shell">
@@ -252,6 +292,24 @@ export default function App() {
       <Header reportInfo={inventory?.reportInfo ?? null} />
 
       <main className="main-content">
+        {isWebRuntime() && (
+          <div className="web-storage-banner" role="note">
+            Web version: data is stored in this browser only. Use Save Backup / Restore Backup to
+            move records between machines.
+            <div className="web-storage-actions">
+              <button type="button" className="btn btn-sm btn-secondary" onClick={() => void handleSaveBackup()}>
+                Save Backup
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-secondary"
+                onClick={() => void handleRestoreBackup()}
+              >
+                Restore Backup
+              </button>
+            </div>
+          </div>
+        )}
         {error && <div className="alert alert-error">{error}</div>}
         {statusMessage && <div className="alert alert-success">{statusMessage}</div>}
         <UpdateBanner

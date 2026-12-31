@@ -8,7 +8,12 @@ export function Header({ reportInfo }: HeaderProps) {
   return (
     <header className="app-header">
       <div className="header-brand">
-        <img src="/icon.png" alt="" className="header-logo" aria-hidden="true" />
+        <img
+          src={`${import.meta.env.BASE_URL}icon.png`}
+          alt=""
+          className="header-logo"
+          aria-hidden="true"
+        />
         <div>
           <p className="header-eyebrow">United States Air Force</p>
           <h1>KEYSYS</h1>

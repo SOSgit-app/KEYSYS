@@ -8,7 +8,7 @@ import {
   readFileSync,
   writeFileSync
 } from 'fs'
-import type { InventoryData, IssuedKeyForm, KeyRecord, Transaction } from '../shared/types'
+import type { InventoryData, IssuedKeyForm, Transaction } from '../shared/types'
 import {
   backupFilename,
   createBackupPayload,
@@ -19,7 +19,7 @@ import {
   validateBackup
 } from '../shared/backupUtils'
 import { rebuildIssuancesFromTransactions } from '../shared/issuanceUtils'
-import { normalizeKeyRecord } from '../shared/keyUtils'
+import { parseStoredInventory, serializeInventory } from '../shared/inventoryFormat'
 
 function ensureDir(dir: string): string {
   if (!existsSync(dir)) {
@@ -90,30 +90,12 @@ export function seedInventoryIfNeeded(): void {
 
 export function readInventory(): InventoryData {
   seedInventoryIfNeeded()
-  const raw = JSON.parse(readFileSync(getInventoryPath(), 'utf-8')) as {
-    reportInfo: InventoryData['reportInfo']
-    keys: Array<Omit<KeyRecord, 'id'>>
-  }
-
-  return {
-    reportInfo: raw.reportInfo,
-    keys: raw.keys.map((key, index) => normalizeKeyRecord(key, index))
-  }
+  const raw = JSON.parse(readFileSync(getInventoryPath(), 'utf-8')) as unknown
+  return parseStoredInventory(raw)
 }
 
 export function writeInventory(data: InventoryData): void {
-  writeFileSync(
-    getInventoryPath(),
-    JSON.stringify(
-      {
-        reportInfo: data.reportInfo,
-        keys: data.keys.map(({ id: _id, ...rest }) => rest)
-      },
-      null,
-      2
-    ),
-    'utf-8'
-  )
+  writeFileSync(getInventoryPath(), JSON.stringify(serializeInventory(data), null, 2), 'utf-8')
 }
 
 export function readTransactions(): Transaction[] {
